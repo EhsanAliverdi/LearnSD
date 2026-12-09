@@ -1,0 +1,174 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [5 0 R 7 0 R 9 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 4753 >>
+stream
+0.08 0.26 0.38 rg 0 792 595 50 re f
+BT /F2 12 Tf 1 1 1 rg 48 811 Td (LEARNSD  |  REVISION NOTES) Tj ET
+BT /F2 22 Tf 0.08 0.26 0.38 rg 48 751 Td (LearnSD | Lesson 01.01) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 716 Td (Day 1 - .NET fundamentals and AssetFlow baseline) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 701 Td (Study dates: 8-9 December 2026 | Revision edition | Day 2 started, not assessed) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 681 Td (1. Essential knowledge) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 653 Td (- C# is a language; .NET is the development and execution platform. ASP.NET Core is a web) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 638 Td (framework. The BCL supplies standard APIs such as collections, IO and networking.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 623 Td (- SDK: CLI, MSBuild, Roslyn, NuGet tooling, templates, reference assemblies and runtime.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 608 Td (Required for building, restoring, testing and publishing projects.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 593 Td (- Runtime: loads assemblies, resolves dependencies and supports managed execution. CLR) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 578 Td (\(CoreCLR in typical modern .NET\) manages execution, types, exceptions, memory and garbage) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 563 Td (collection. JIT is a runtime component that converts IL to native machine code. The CPU) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 548 Td (executes native code, not C# or IL.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 533 Td (- Build time: C# source -> Roslyn -> assembly containing IL and metadata. Run time: host) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 518 Td (selects runtime -> CLR loads assembly -> JIT compiles methods as needed -> CPU executes) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 503 Td (native code. This is the normal JIT model, not every deployment model.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 488 Td (- MSBuild evaluates project files and coordinates tasks; NuGet restores packages; Roslyn) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 473 Td (checks syntax and semantics and emits IL and metadata. Incremental builds can skip work.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 458 Td (- Syntax errors violate grammar \(e.g. missing semicolon\). Semantic errors violate language) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 443 Td (meaning/type rules \(e.g. int a = "hello";\). int.Parse\("Hello"\) compiles because it accepts a) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 428 Td (string, but throws FormatException at runtime. A successful build is not proof of) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 413 Td (correctness.) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 393 Td (2. Project configuration and build output) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 365 Td (AssetFlow.Lab01 targets net10.0, enables implicit usings and nullable analysis, and) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 350 Td (references Spectre.Console 0.57.2. OutputType Exe creates an executable application.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 335 Td (TargetFramework selects target APIs, not the exact SDK version; global.json can control SDK) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 320 Td (selection.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 300 Td (File - Purpose) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 285 Td (.dll - Managed IL, metadata, assembly identity/references and optional resources) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 270 Td (.exe - Native app host on Windows, when generated; not necessarily a native-compiled app) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 255 Td (.pdb - Debug symbols linking compiled code to source) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 240 Td (.deps.json - Dependency information) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 225 Td (.runtimeconfig.json - Shared framework requirement and runtime settings) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 205 Td (Metadata describes types, members and signatures; reflection can inspect it. EF Core, DI,) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 190 Td (serializers and test frameworks can use reflection, explicit configuration or generated) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 175 Td (code.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 155 Td (Commands: dotnet --info, dotnet --version, dotnet --list-sdks, dotnet --list-runtimes,) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 140 Td (dotnet build, dotnet run, dotnet test, dotnet publish. A runtime-only machine cannot build a) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 125 Td (project; it can run a compatible compiled app using dotnet AssetFlow.Lab01.dll.) Tj ET
+0.75 0.79 0.82 RG 48 39 m 547 39 l S
+BT /F1 9 Tf 0.35 0.4 0.45 rg 48 25 Td (LESSON 01.01  |  DECEMBER 2026) Tj ET
+BT /F1 9 Tf 0.35 0.4 0.45 rg 500 25 Td (1 / 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4972 >>
+stream
+0.08 0.26 0.38 rg 0 792 595 50 re f
+BT /F2 12 Tf 1 1 1 rg 48 811 Td (LEARNSD  |  REVISION NOTES) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 751 Td (3. Deployment and portability) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 723 Td (- Framework-dependent: compatible runtime must be installed. A .NET 10 app does not normally) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 708 Td (run with only .NET 8 installed.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 693 Td (- Self-contained: runtime is bundled; no separate .NET runtime installation is needed.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 678 Td (Output is OS/architecture-specific.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 663 Td (- Native AOT: compiled ahead of time to native code; no JIT or separate runtime installation) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 648 Td (is required. Runtime services may still be included.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 633 Td (- Portable managed DLLs can run on Windows/Linux with a compatible runtime, required) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 618 Td (dependencies/configuration and no incompatible platform-specific APIs or native libraries.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 603 Td (- Multi-stage Docker: build/publish with SDK image; copy published files to runtime image.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 588 Td (Use the ASP.NET runtime image for web apps; standard runtime normally suffices for this) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 573 Td (console lab.) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 553 Td (4. Optional depth \(reference only\)) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 525 Td (Roslyn tokenises source, constructs a syntax tree, binds symbols/checks types, then emits IL) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 510 Td (and metadata. For static int Add\(int a, int b\) => a + b;, typical Release IL is ldarg.0,) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 495 Td (ldarg.1, add, ret. The abstract evaluation stack pushes both arguments, adds them and) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 480 Td (returns the result. JIT may use registers rather than a physical stack. DLLs have PE/CLI) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 465 Td (headers, manifest, metadata, method bodies and optional resources. These details are not) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 450 Td (required for routine revision.) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 430 Td (5. AssetFlow baseline review) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 402 Td (Repository: https://github.com/EhsanAliverdi/LearnSD) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 382 Td (Implemented: add/list/find, duplicate ID check, in-memory List, menu loop, separate) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 367 Td (models/helpers/menus/repository, constructor dependency injection, enum and validation) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 352 Td (record. Static review only; no build or runtime tests performed.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 332 Td (Outstanding improvements:) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 317 Td (- Add a non-negative meter reading \(zero valid\); financial Value is a different requirement.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 302 Td (- GetAll returns the mutable backing List; readonly protects the field reference, not the) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 287 Td (list contents.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 272 Td (- Repository Add checks duplicates but does not enforce Asset.Validate; other callers can) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 257 Td (bypass validation.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 242 Td (- Category? is a nullable enum; null! is unnecessary here. Review mutable asset properties) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 227 Td (and domain invariants.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 212 Td (- List search with FirstOrDefault is O\(n\); Dictionary lookup is typically O\(1\) on average.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 197 Td (Optimise when justified.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 182 Td (- Verify invalid input, duplicate IDs, empty list, missing ID and cancellation. Add) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 167 Td (automated tests. Spectre.Console was used despite the original no-external-packages) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 152 Td (diagnostic rule.) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 132 Td (6. Day 2 preview - already introduced) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 104 Td (Value types \(int, decimal, bool, enum, struct\) copy their value on assignment. Reference) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 89 Td (types \(class, string, array, List\) copy the reference. Two Asset variables may refer to the) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 74 Td (same object: changing one object's property is visible through both. Reassigning a variable) Tj ET
+0.75 0.79 0.82 RG 48 39 m 547 39 l S
+BT /F1 9 Tf 0.35 0.4 0.45 rg 48 25 Td (LESSON 01.01  |  DECEMBER 2026) Tj ET
+BT /F1 9 Tf 0.35 0.4 0.45 rg 500 25 Td (2 / 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 3254 >>
+stream
+0.08 0.26 0.38 rg 0 792 595 50 re f
+BT /F2 12 Tf 1 1 1 rg 48 811 Td (LEARNSD  |  REVISION NOTES) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 751 Td (does not change the other variable. Strings are reference types but immutable. This section) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 736 Td (has been introduced, not assessed; stack/heap, nullable types, boxing and GC remain next.) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 716 Td (7. Revision questions \(closed book\)) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 688 Td (1. SDK vs runtime: can a runtime-only machine run dotnet build? No: SDK build tools are) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 673 Td (required.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 658 Td (2. CLR vs JIT? CLR manages execution; JIT converts IL to native machine code.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 643 Td (3. Why can int.Parse\("Hello"\) compile? The signature accepts a string; invalid contents are) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 628 Td (detected at runtime.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 613 Td (4. What are DLL, PDB and runtimeconfig for? Compiled code/metadata, debug mapping and) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 598 Td (runtime selection/settings respectively.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 583 Td (5. Framework-dependent vs self-contained? Installed compatible runtime vs bundled runtime.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 568 Td (6. Why can GetAll\(\).Clear\(\) delete assets? The caller receives the same mutable List) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 553 Td (reference.) Tj ET
+BT /F2 15 Tf 0.08 0.26 0.38 rg 48 533 Td (8. Progress and handoff) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 505 Td (Recorded informal scores: diagnostic 60%, checkpoint A 80%, checkpoint B 83% \(10/12\), final) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 490 Td (100% \(three short questions\). Theory sufficient to progress; independent mastery not) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 475 Td (established. Baseline source submitted and reviewed, not executed. Environment and IL/build) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 460 Td (experiments deferred; automated tests absent at review. Time spent not recorded. Lesson) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 445 Td (01.01 closed for scheduled study; Lesson 01.02 in progress. Suggested revisions: 10 Dec, 16) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 430 Td (Dec 2026 and 8 Jan 2027 \(1/7/30 days after final assessment\).) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 410 Td (Teaching adjustment: limit theory to 45 minutes/day, prioritise essential concepts, use) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 395 Td (concise examples, maximum five checkpoint questions per lesson, spend more time on) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 380 Td (coding/testing and revisit optional internals when useful. Next: complete Day 2) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 365 Td (reference/value exercises and fix AssetFlow encapsulation and validation.) Tj ET
+BT /F1 10 Tf 0.15 0.19 0.24 rg 48 345 Td (Reference: https://learn.microsoft.com/dotnet/core/introduction) Tj ET
+0.75 0.79 0.82 RG 48 39 m 547 39 l S
+BT /F1 9 Tf 0.35 0.4 0.45 rg 48 25 Td (LESSON 01.01  |  DECEMBER 2026) Tj ET
+BT /F1 9 Tf 0.35 0.4 0.45 rg 500 25 Td (3 / 3) Tj ET
+endstream
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000005212 00000 n 
+0000005348 00000 n 
+0000010371 00000 n 
+0000010508 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+13814
+%%EOF
