@@ -19,12 +19,13 @@ public  class AddAssetMenu
     {
 
         Asset asset = new Asset();
+        bool confirmed = false;
         while (true)
         {
             AnsiConsole.Clear();
             HeaderBuilder.PrintHeader("Add Asset");
             Display.DisplayAsset(asset);
-            if(!asset.Validate().IsValid)
+            if(!asset.Validate().IsValid && confirmed)
             {
                 AnsiConsole.MarkupLine($"[{Constants.errorColor}]Asset is not valid. {asset.Validate().ErrorMessage} [/]");
             }
@@ -54,6 +55,7 @@ public  class AddAssetMenu
                     break;
                 case "Confirm & Save":
                     var _  = asset.Validate();
+                    confirmed = true;
                     if(!_.IsValid)
                     {
                         AnsiConsole.MarkupLine($"[{Constants.errorColor}]{_.ErrorMessage}[/]");
