@@ -4,6 +4,7 @@ using System.Linq;
 using AssetFlow.Lab01;
 using AssetFlow.Lab01.Models;
 using AssetFlow.Lab01.Helpers;
+using System.Collections.Generic;
 public class AssetRepository
 {
     private readonly List<Asset> _assets = new List<Asset>()
@@ -30,13 +31,26 @@ public class AssetRepository
         return (true, new ValidationResult(true, new List<string> { "Asset added successfully" }));
     }
 
-    public List<Asset> GetAll()
+    public IReadOnlyList<Asset> GetAll()
     {
-        return _assets;
+        return _assets.AsReadOnly();
     }
 
     public Asset? FindById(int id)
     {
-        return _assets.FirstOrDefault(a => a.Id == id);
+        var asset = _assets.FirstOrDefault(a => a.Id == id);
+        if (asset == null)
+            return null;
+        else {
+         return new Asset
+         {
+             Id = asset.Id,
+             Name = asset.Name,
+             Value = asset.Value,
+             Category = asset.Category,
+             Description = asset.Description
+         };
+        }
+    
     }
 }

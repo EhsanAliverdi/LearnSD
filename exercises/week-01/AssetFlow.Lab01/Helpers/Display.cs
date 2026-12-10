@@ -37,8 +37,8 @@ public static class Display
             table.AddRow(
                 asset.Id.ToString(),
                 asset.Name?.ToString() ?? " - ",
-                asset.Value?.ToString() ?? " - ",
-                asset.Category?.ToString() ?? " - "
+                asset.Value.ToString() ?? " - ",
+                asset.Category.ToString() ?? " - "
             );
         }
         AnsiConsole.Write(table);
