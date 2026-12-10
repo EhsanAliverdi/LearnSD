@@ -1,11 +1,13 @@
 using Spectre.Console;
 using System.Text;
 using AssetFlow.Lab01.Models;
+using AssetFlow.Lab01.ViewModels;
+
 namespace AssetFlow.Lab01.Helpers;
 
 public static class Display
 {
-    public static void DisplayAsset(Asset asset)
+    public static void DisplayAsset(AssetViewModel asset)
     {
         StringBuilder sb = new StringBuilder();
         sb.AppendLine($"ID: {asset.Id.ToString()}");
@@ -35,7 +37,7 @@ public static class Display
             table.AddRow(
                 asset.Id.ToString(),
                 asset.Name?.ToString() ?? " - ",
-                asset.Value.ToString(),
+                asset.Value?.ToString() ?? " - ",
                 asset.Category?.ToString() ?? " - "
             );
         }

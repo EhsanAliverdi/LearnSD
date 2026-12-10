@@ -1,6 +1,6 @@
 namespace AssetFlow.Lab01.Models;
 using AssetFlow.Lab01.Helpers;
-public class Asset
+public class Asset 
 {
     public int Id { get; set; } = 0;
     public string? Name { get; set; } = string.Empty;
@@ -11,15 +11,19 @@ public class Asset
 
     public ValidationResult Validate()
     {
+        
+        var errors = new List<string>();
         if (Id <= 0)
-            return new ValidationResult(false, "ID must be greater than 0.");
+            errors.Add("ID must be greater than 0.");
         if (string.IsNullOrWhiteSpace(Name))
-            return new ValidationResult(false, "Name is required.");
+            errors.Add("Name is required.");
         if (Category == null)
-            return new ValidationResult(false, "Category is required.");
-        if (Value <= 0)
-            return new ValidationResult(false, "Value must be greater than 0.");
-        return new ValidationResult(true, string.Empty);
+            errors.Add("Category is required.");
+        if (Value <= 0 || Value == null)
+            errors.Add("Value must be greater than 0.");
+        if (errors.Count > 0)
+            return new ValidationResult(false, errors);
+        return new ValidationResult(true, new List<string>());
     }
 
 }

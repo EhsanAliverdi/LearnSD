@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AssetFlow.Lab01;
 using AssetFlow.Lab01.Models;
+using AssetFlow.Lab01.Helpers;
 public class AssetRepository
 {
     private readonly List<Asset> _assets = new List<Asset>()
@@ -13,20 +14,20 @@ public class AssetRepository
         new Asset { Id = 4, Name = "Smartphone", Value = 800, Category = Category.Vehicle }
     };
 
-    public (bool, string) Add(Asset asset)
+    public (bool success, ValidationResult validationResult) Add(Asset asset)
     {
         if(asset == null)
-            return (false, "Asset cannot be null");
+            return (false, new ValidationResult(false, new List<string> { "Asset cannot be null" }));
 
         if(asset.Validate().IsValid == false)
-            return (false, asset.Validate().ErrorMessage);
+            return (false, asset.Validate());
         if (_assets.Any(a => a.Id == asset.Id))
         {
-            return (false, "Asset with the same ID already exists");
+            return (false, new ValidationResult(false, new List<string> { "Asset with the same ID already exists" }));
         }
 
         _assets.Add(asset);
-        return (true, "Asset added successfully");
+        return (true, new ValidationResult(true, new List<string> { "Asset added successfully" }));
     }
 
     public List<Asset> GetAll()

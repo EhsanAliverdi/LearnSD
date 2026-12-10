@@ -2,6 +2,7 @@ using System.Text;
 using AssetFlow.Lab01.Models;
 using Spectre.Console;
 using AssetFlow.Lab01.Helpers;
+using AssetFlow.Lab01.ViewModels;
 
 namespace AssetFlow.Lab01.Menus;
 
@@ -44,7 +45,8 @@ public class FindAssetMenu
                     {
                         AnsiConsole.Clear();
                         HeaderBuilder.PrintHeader("Find Asset by ID");
-                        Display.DisplayAsset(asset);
+                        var vm = new AssetViewModel (asset);
+                        Display.DisplayAsset(vm);
                         AnsiConsole.Prompt(new TextPrompt<string>("Press Enter to continue...").AllowEmpty());
                     }
                     break;

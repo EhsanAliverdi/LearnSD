@@ -3,6 +3,7 @@ using AssetFlow.Lab01;
 using AssetFlow.Lab01.Models;
 using Spectre.Console;
 using AssetFlow.Lab01.Helpers;
+using AssetFlow.Lab01.ViewModels;
 namespace AssetFlow.Lab01.Menus;
 
 public  class AddAssetMenu
@@ -18,16 +19,18 @@ public  class AddAssetMenu
     public void Show()
     {
 
-        Asset asset = new Asset();
-        bool confirmed = false;
+        AssetViewModel vm = new AssetViewModel();
+
         while (true)
         {
             AnsiConsole.Clear();
             HeaderBuilder.PrintHeader("Add Asset");
-            Display.DisplayAsset(asset);
-            if(!asset.Validate().IsValid && confirmed)
+            Display.DisplayAsset(vm);
+            if(!vm.ValidationResult.IsValid)
             {
-                AnsiConsole.MarkupLine($"[{Constants.errorColor}]Asset is not valid. {asset.Validate().ErrorMessage} [/]");
+                foreach (var error in vm.ValidationResult?.ErrorMessages ?? new List<string>())
+                    AnsiConsole.MarkupLine($"[{Constants.errorColor}]{error}[/]");
+                
             }
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
@@ -38,35 +41,33 @@ public  class AddAssetMenu
             switch (choice)
             {
                 case "Set ID":
-                    asset.Id = AnsiConsole.Ask<int>("Enter ID:");
+                    vm.Id = AnsiConsole.Ask<int>("Enter ID:");
                     break;
                 case "Set Name":
-                    asset.Name = AnsiConsole.Ask<string>("Enter Name:");
+                    vm.Name = AnsiConsole.Ask<string>("Enter Name:");
                     break;
                 case "Set Category":
-                    asset.Category = AnsiConsole.Prompt(
+                    vm.Category = AnsiConsole.Prompt(
                         new SelectionPrompt<Category>()
                             .Title("Select Category")
                             .AddChoices(Enum.GetValues<Category>())
                     );
                     break;
                 case "Set Value":
-                    asset.Value = AnsiConsole.Ask<decimal>("Enter Value:");
+                    vm.Value = AnsiConsole.Ask<decimal>("Enter Value:");
                     break;
                 case "Confirm & Save":
-                    var _  = asset.Validate();
-                    confirmed = true;
-                    if(!_.IsValid)
+                    var _  = vm.TryToAsset(out var asset);
+                    if(!_)
                     {
-                        AnsiConsole.MarkupLine($"[{Constants.errorColor}]{_.ErrorMessage}[/]");
-                        AnsiConsole.Prompt(new TextPrompt<string>("Press enter to continue...").AllowEmpty());
+                        // AnsiConsole.MarkupLine($"[{Constants.errorColor}]{vm.ValidationResult?.ErrorMessage}[/]");
+                        // AnsiConsole.Prompt(new TextPrompt<string>("Press enter to continue...").AllowEmpty());
                         break;
                     }
                     var result = _assetRepository.Add(asset);
-                    if(!result.Item1)
+                    if(!result.success)
                     {
-                        AnsiConsole.MarkupLine($"[{Constants.errorColor}]{result.Item2}[/]");
-                        AnsiConsole.Prompt(new TextPrompt<string>("Press enter to continue...").AllowEmpty());
+                       vm.ValidationResult =  result.validationResult;
                         break;
                     }
                     return;
