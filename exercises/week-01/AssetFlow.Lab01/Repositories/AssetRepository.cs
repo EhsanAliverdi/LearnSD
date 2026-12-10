@@ -15,6 +15,11 @@ public class AssetRepository
 
     public (bool, string) Add(Asset asset)
     {
+        if(asset == null)
+            return (false, "Asset cannot be null");
+
+        if(asset.Validate().IsValid == false)
+            return (false, asset.Validate().ErrorMessage);
         if (_assets.Any(a => a.Id == asset.Id))
         {
             return (false, "Asset with the same ID already exists");

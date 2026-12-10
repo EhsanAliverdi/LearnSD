@@ -3,9 +3,11 @@ using AssetFlow.Lab01.Helpers;
 public class Asset
 {
     public int Id { get; set; } = 0;
-    public string Name { get; set; } = string.Empty;
+    public string? Name { get; set; } = string.Empty;
     public Category? Category { get; set; } = null!;
-    public decimal Value { get; set; } = 0;
+    public decimal? Value { get; set; } = 0;
+    public string? Description { get; set; } = string.Empty;
+
 
     public ValidationResult Validate()
     {
