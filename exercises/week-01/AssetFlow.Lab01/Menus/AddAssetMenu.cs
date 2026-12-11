@@ -6,16 +6,16 @@ using AssetFlow.Lab01.Helpers;
 using AssetFlow.Lab01.ViewModels;
 namespace AssetFlow.Lab01.Menus;
 
-public  class AddAssetMenu
+public class AddAssetMenu
 {
     private readonly AssetRepository _assetRepository;
-    
+
     public AddAssetMenu(AssetRepository assetRepository)
     {
         _assetRepository = assetRepository;
     }
-    
-    
+
+
     public void Show()
     {
 
@@ -26,11 +26,11 @@ public  class AddAssetMenu
             AnsiConsole.Clear();
             HeaderBuilder.PrintHeader("Add Asset");
             Display.DisplayAsset(vm);
-            if(!vm.ValidationResult.IsValid)
+            if (!vm.ValidationResult.IsValid)
             {
-                foreach (var error in vm.ValidationResult?.ErrorMessages ?? new List<string>())
+                foreach (var error in vm.ValidationResult.ErrorMessages)
                     AnsiConsole.MarkupLine($"[{Constants.errorColor}]{error}[/]");
-                
+
             }
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
@@ -57,18 +57,16 @@ public  class AddAssetMenu
                     vm.Value = AnsiConsole.Ask<decimal>("Enter Value:");
                     break;
                 case "Confirm & Save":
-                    var _  = vm.TryToAsset(out var asset);
-                    if(!_)
-                    {
-                        // AnsiConsole.MarkupLine($"[{Constants.errorColor}]{vm.ValidationResult?.ErrorMessage}[/]");
-                        // AnsiConsole.Prompt(new TextPrompt<string>("Press enter to continue...").AllowEmpty());
+                    if (!vm.TryToAsset(out var asset))
                         break;
-                    }
-                    var result = _assetRepository.Add(asset);
-                    if(!result.success)
+                    else
                     {
-                       vm.ValidationResult =  result.validationResult;
-                        break;
+                        var result = _assetRepository.Add(asset);
+                        if (!result.success)
+                        {
+                            vm.ValidationResult = result.validationResult;
+                            break;
+                        }
                     }
                     return;
                 case "Cancel":
@@ -79,5 +77,5 @@ public  class AddAssetMenu
 
     }
 
-   
+
 }

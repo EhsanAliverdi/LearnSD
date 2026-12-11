@@ -27,13 +27,29 @@ public class AssetRepository
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID already exists" }));
         }
 
-        _assets.Add(asset);
+        var _asset = new Asset(
+            asset.Id,
+            asset.Name,
+            asset.Category,
+            asset.Value,
+            asset.Description
+        );
+        _assets.Add(_asset);
         return (true, new ValidationResult(true, new List<string> { "Asset added successfully" }));
     }
 
     public IReadOnlyList<Asset> GetAll()
     {
-        return _assets.AsReadOnly();
+        var assetsCopy = _assets.Select(a => new Asset(
+            a.Id,
+            a.Name,
+            a.Category,
+            a.Value,
+            a.Description
+        )).ToList();
+        
+        
+        return assetsCopy.AsReadOnly();
     }
 
     public Asset? FindById(int id)
@@ -42,14 +58,13 @@ public class AssetRepository
         if (asset == null)
             return null;
         else {
-         return new Asset
-         {
-             Id = asset.Id,
-             Name = asset.Name,
-             Value = asset.Value,
-             Category = asset.Category,
-             Description = asset.Description
-         };
+         return new Asset(
+             asset.Id,
+             asset.Name,
+             asset.Category,
+             asset.Value,
+             asset.Description
+         );
         }
     
     }
