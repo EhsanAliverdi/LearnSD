@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C#: Fix red squiggles",
+      "detail": "Restore packages, do a full build, then restart the C# language server",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "dotnet: restore",
+        "dotnet: full build",
+        "C#: restart language server"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "dotnet: restore",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["restore", "${workspaceFolder}/LearnSD.slnx"],
+      "problemMatcher": []
+    },
+    {
+      "label": "dotnet: full build",
+      "detail": "Rebuild everything so all warnings are shown",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/LearnSD.slnx", "--no-incremental"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "C#: restart language server",
+      "type": "shell",
+      "command": "echo",
+      "args": ["Language server restarted${command:dotnet.restartServer}"],
+      "problemMatcher": []
+    }
+  ]
+}

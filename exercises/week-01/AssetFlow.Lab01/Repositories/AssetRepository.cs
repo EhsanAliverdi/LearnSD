@@ -20,8 +20,9 @@ public class AssetRepository
         if(asset == null)
             return (false, new ValidationResult(false, new List<string> { "Asset cannot be null" }));
 
-        if(asset.Validate().IsValid == false)
-            return (false, asset.Validate());
+        var validationResult = asset.Validate();
+        if(validationResult.IsValid == false)
+            return (false, validationResult);
         if (_assets.Any(a => a.Id == asset.Id))
         {
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID already exists" }));
