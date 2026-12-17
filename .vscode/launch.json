@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug AssetFlow.Lab01",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "dotnet: build AssetFlow.Lab01",
+      "program": "${workspaceFolder}/exercises/week-01/AssetFlow.Lab01/bin/Debug/net10.0/AssetFlow.Lab01.dll",
+      "cwd": "${workspaceFolder}/exercises/week-01/AssetFlow.Lab01",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

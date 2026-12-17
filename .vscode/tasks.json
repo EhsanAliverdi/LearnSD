@@ -29,6 +29,14 @@
       "problemMatcher": "$msCompile"
     },
     {
+      "label": "dotnet: build AssetFlow.Lab01",
+      "detail": "Debug build used before launching the debugger",
+      "type": "shell",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/exercises/week-01/AssetFlow.Lab01/AssetFlow.Lab01.csproj"],
+      "problemMatcher": "$msCompile"
+    },
+    {
       "label": "C#: restart language server",
       "type": "shell",
       "command": "echo",
