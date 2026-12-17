@@ -47,7 +47,7 @@ public class AssetRepository
         var validationResult = updatedAsset.Validate();
         if (validationResult.IsValid == false)
             return (false, validationResult);
-        var asset = _assets.FirstOrDefault(a => a.Id == updatedAsset.Id);s
+        var asset = _assets.FirstOrDefault(a => a.Id == updatedAsset.Id);
         if (asset == null)
         {
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID does not exist" }));
