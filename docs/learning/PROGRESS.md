@@ -1,12 +1,21 @@
 # LearnSD — Current progress
 
-Updated 11 December 2026. Study dates recorded for Lesson 01.02: 8–11 December (initial examples 8–9; assessments 10–11). Actual study hours unknown.
+Updated 17 December 2026. Study date recorded for Lesson 01.03: 17 December 2026; actual hours unknown.
 
 ## Resume immediately
 
-- Daily chat title: Day 03 — Methods, Control Flow, Validation and Debugging.
-- Lesson 01.03, not started. User explicitly approved conditional closeout of 01.02 despite a below-target exit assessment. Do not claim independent mastery or repeat all of Day 2.
-- Read [Day 02 handoff](lesson-01.02/HANDOFF.md), LESSON-PROTOCOL.md and the master roadmap. Begin with short closed-book retrieval of readonly field vs read-only collection vs immutable object, shallow copy, nullable defaults and GC generations. Then independently refactor duplicate validation in AssetRepository.Add using a single result and guard clause; build/run, verify the failure paths, and record actual output. Teach methods, parameter passing (value/ref/out/in), control flow, validation vs exceptions and debugger watches/call stack. Implement controlled asset updates. Keep theory around 45 minutes and prioritize coding/testing. No architecture expansion.
+- Daily chat title: Day 04 — Classes, Constructors, Encapsulation & Collections.
+- Lesson 01.04, not started. Day 3 final assessment passed (8.5/10), implementation source corrected and reviewed; final runtime retest unverified. Do not claim independent mastery.
+- Read [Day 03 handoff](lesson-01.03/HANDOFF.md), LESSON-PROTOCOL.md and master roadmap. First build and run latest revision; verify successful Update → FindById, direct null/invalid update and defensive-copy regression with actual output. Then study classes, constructors, encapsulation and collections, refactor repeated copies/validation, add tests. Keep theory around 45 minutes. No architecture expansion.
+
+## Lesson 01.03 — scheduled study closed, 17 December 2026
+
+- Topics: readonly/immutability, shallow copy, nullable defaults and GC retrieval; methods, guard clauses, parameters by value/ref/out/in, object mutation vs reassignment, loops and control flow, validation vs exceptions, debugger and layered validation.
+- Assessments: Day 2 retrieval 6.5/10; refactor 9/10; parameter checkpoint 5/10; reassessment 8/10; alias challenge three outputs correct (explanation supplied by tutor); control flow 10/10; final 8.5/10. Provisional levels: methods/control flow 3/5, parameter/reference 3/5 after correction, validation/repository 3/5 by inspection, debugging 2/5, readonly/GC 2/5. Not independent mastery.
+- Application: corrected Update, Add, TryFindById and menu integration (including description) at application commit 153f92c72dc78ddfb64f83fb08f23b8dc345e67b. Regression at 19aee50 and 4c496ee (defensive copy and missing null guard); be5f13c repaired logic but typo; final fix source inspected. User reported 7/7 earlier tests; not independently logged and not final-revision proof. Fresh build and runtime output not supplied. No timed/independent authorship verification.
+- Outstanding: final build and read-back, direct repository null/invalid/missing cases, cancellation, input/returned-object defensive copying, zero/missing values and undefined enum category. Domain enum validation, nullable Update signature, optional NotNullWhen(true), duplicated copy mapping and using/default!, Day 1/2 deferred tasks persist. No roadmap deviation.
+- Revision dates: 18 Dec, 24 Dec 2026, 16 Jan 2027 (dates only; no reminders).
+- Artifacts: [full course](lesson-01.03/Lesson-01.03-Full-Course.pdf), [revision notes](lesson-01.03/Lesson-01.03-Revision-Notes.pdf), [Markdown](lesson-01.03/Lesson-01.03.md), [handoff](lesson-01.03/HANDOFF.md).
 
 ## Lesson 01.02 — conditionally closed, 11 December 2026
 
