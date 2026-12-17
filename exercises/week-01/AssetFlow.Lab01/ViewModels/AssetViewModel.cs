@@ -55,13 +55,13 @@ public class AssetViewModel
             return false;
         }
         asset = new Asset
-        {
-            Id = this.Id,
-            Name = this.Name!,
-            Category = this.Category!.Value,
-            Value = this.Value!.Value,
-            Description = this.Description ?? string.Empty
-        };
+        (
+            this.Id,
+            this.Name!,
+            this.Category!.Value,
+            this.Value!.Value,
+            this.Description ?? string.Empty
+        );
         return true;
     }
 

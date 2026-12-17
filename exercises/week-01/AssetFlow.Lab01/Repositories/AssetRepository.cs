@@ -9,10 +9,10 @@ public class AssetRepository
 {
     private readonly List<Asset> _assets = new List<Asset>()
     {
-        new Asset { Id = 1, Name = "Laptop", Value = 1500, Category = Category.Forklift },
-        new Asset { Id = 2, Name = "Desk", Value = 300, Category = Category.Computer },
-        new Asset { Id = 3, Name = "Chair", Value = 100, Category = Category.Vehicle },
-        new Asset { Id = 4, Name = "Smartphone", Value = 800, Category = Category.Vehicle }
+        new Asset(1, "Laptop", Category.Forklift, 1500),
+        new Asset(2, "Desk", Category.Computer, 300),
+        new Asset(3, "Chair", Category.Vehicle, 100),
+        new Asset(4, "Smartphone", Category.Vehicle, 800)
     };
 
     public (bool success, ValidationResult validationResult) Add(Asset asset)
@@ -53,7 +53,7 @@ public class AssetRepository
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID does not exist" }));
         }
 
-        asset.Name = updatedAsset.Name;
+        asset.UpdateName(updatedAsset.Name);
         asset.Category = updatedAsset.Category;
         asset.Value = updatedAsset.Value;
         asset.Description = updatedAsset.Description;
