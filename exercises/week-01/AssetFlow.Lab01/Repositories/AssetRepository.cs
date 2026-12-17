@@ -41,10 +41,13 @@ public class AssetRepository
 
     public (bool success, ValidationResult validationResult) Update(Asset updatedAsset)
     {
+         if (updatedAsset == null)
+            return (false, new ValidationResult(false, new List<string> { "Asset cannot be null" }));
+
         var validationResult = updatedAsset.Validate();
         if (validationResult.IsValid == false)
             return (false, validationResult);
-        var asset = this.FindById(updatedAsset.Id);
+        var asset = _assets.FirstOrDefault(a => a.Id == updatedAsset.Id);s
         if (asset == null)
         {
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID does not exist" }));
@@ -93,23 +96,7 @@ public class AssetRepository
 
     public bool TryFindById(int id, out Asset? asset)
     {
-        var assetOriginal = this.FindById(id);
-        
-        if (assetOriginal == null)
-        {
-            asset = null;
-            return false;
-        }
-        else
-        {
-            asset = new Asset(
-                assetOriginal.Id,
-                assetOriginal.Name,
-                assetOriginal.Category,
-                assetOriginal.Value,
-                assetOriginal.Description
-            );
-            return true;
-        }
+        asset = id > 0 ? FindById(id) : null;
+        return asset != null;
     }
 }
