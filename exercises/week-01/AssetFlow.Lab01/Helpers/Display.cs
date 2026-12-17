@@ -43,4 +43,17 @@ public static class Display
         }
         AnsiConsole.Write(table);
     }
+
+    public static void DisplayValidationResult(ValidationResult validationResult)
+    {
+        if (validationResult == null || validationResult.Errors == null || validationResult.Errors.Count == 0)
+            return;
+
+        var panel = new Panel(new Text(string.Join(Environment.NewLine, validationResult.Errors)))
+                        .Header($"[yellow] Validation Result [/]")
+                        .Border(BoxBorder.Rounded).BorderColor(Color.Yellow)
+                        .Expand();
+
+        AnsiConsole.Write(panel);
+    }
 }

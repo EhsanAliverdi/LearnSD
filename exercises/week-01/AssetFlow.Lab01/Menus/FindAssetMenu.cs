@@ -6,7 +6,7 @@ using AssetFlow.Lab01.ViewModels;
 
 namespace AssetFlow.Lab01.Menus;
 
-public class FindAssetMenu
+public class FindAssetMenu: IMenu
 {
     private readonly AssetRepository _assetRepository;
 

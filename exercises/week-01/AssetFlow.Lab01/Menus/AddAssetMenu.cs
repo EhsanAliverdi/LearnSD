@@ -6,7 +6,7 @@ using AssetFlow.Lab01.Helpers;
 using AssetFlow.Lab01.ViewModels;
 namespace AssetFlow.Lab01.Menus;
 
-public class AddAssetMenu
+public class AddAssetMenu: IMenu
 {
     private readonly AssetRepository _assetRepository;
 
@@ -26,12 +26,7 @@ public class AddAssetMenu
             AnsiConsole.Clear();
             HeaderBuilder.PrintHeader("Add Asset");
             Display.DisplayAsset(vm);
-            if (!vm.ValidationResult.IsValid)
-            {
-                foreach (var error in vm.ValidationResult.ErrorMessages)
-                    AnsiConsole.MarkupLine($"[{Constants.errorColor}]{error}[/]");
-
-            }
+            Display.DisplayValidationResult(vm.ValidationResult);
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
                     .Title("Select an action")

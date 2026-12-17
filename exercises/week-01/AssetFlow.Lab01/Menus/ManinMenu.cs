@@ -4,7 +4,7 @@ using Spectre.Console;
 
 namespace AssetFlow.Lab01.Menus;
 
-public  class MainMenu
+public  class MainMenu: IMenu
 {
     private readonly AssetRepository _assetRepository;
 
@@ -25,6 +25,7 @@ public  class MainMenu
                     .Title("Select an option:")
                     .AddChoices(new[] {
                     "Add Asset",
+                    "Update Asset",
                     "List Assets",
                     "Find Asset by ID",
                     "Exit"
@@ -35,6 +36,9 @@ public  class MainMenu
                 case "Add Asset":
                     new Menus.AddAssetMenu(_assetRepository).Show();
                     break;
+                case "Update Asset":
+                    new Menus.UpdateAssetMenu(_assetRepository).Show();
+                    break;
                 case "List Assets":
                     new Menus.ListAssetsMenu(_assetRepository).Show();
                     break;
@@ -42,6 +46,7 @@ public  class MainMenu
                     new Menus.FindAssetMenu(_assetRepository).Show();
                     break;
                 case "Exit":
+                    AnsiConsole.Clear();
                     return;
                 default:
                     AnsiConsole.MarkupLine("[red]Invalid choice[/]");

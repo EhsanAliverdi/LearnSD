@@ -4,7 +4,7 @@ using Spectre.Console;
 using AssetFlow.Lab01.Helpers;
     
 namespace AssetFlow.Lab01.Menus;
-public  class ListAssetsMenu
+public  class ListAssetsMenu: IMenu
 {
     private readonly AssetRepository _assetRepository;
 

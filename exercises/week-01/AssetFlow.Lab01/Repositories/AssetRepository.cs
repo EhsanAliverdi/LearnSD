@@ -39,6 +39,29 @@ public class AssetRepository
         return (true, new ValidationResult(true, new List<string> { "Asset added successfully" }));
     }
 
+    public (bool success, ValidationResult validationResult) Update(Asset updatedAsset)
+    {
+        if(updatedAsset == null)
+            return (false, new ValidationResult(false, new List<string> { "Asset cannot be null" }));
+
+        var validationResult = updatedAsset.Validate();
+        if(validationResult.IsValid == false)
+            return (false, validationResult);
+        if (!_assets.Any(a => a.Id == updatedAsset.Id))
+        {
+            return (false, new ValidationResult(false, new List<string> { "Asset with the same ID does not exist" }));
+        }
+
+        Asset asset = _assets.First(a => a.Id == updatedAsset.Id);
+        asset.Name = updatedAsset.Name;
+        asset.Category = updatedAsset.Category;
+        asset.Value = updatedAsset.Value;
+        asset.Description = updatedAsset.Description;
+        return (true, new ValidationResult(true, new List<string> { "Asset updated successfully" }));
+    }
+    
+
+
     public IReadOnlyList<Asset> GetAll()
     {
         var assetsCopy = _assets.Select(a => new Asset(

@@ -10,7 +10,7 @@ public  static class HeaderBuilder
         var _sb = new StringBuilder();
         _sb.AppendLine(title);
         _sb.AppendLine(new string('=', 50));
-        AnsiConsole.MarkupLine("[green] {0}[/]", _sb.ToString());
+        AnsiConsole.MarkupLine("[blue] {0}[/]", _sb.ToString());
     }
 
 
