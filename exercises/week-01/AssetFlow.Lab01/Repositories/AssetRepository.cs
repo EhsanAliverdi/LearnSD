@@ -17,11 +17,11 @@ public class AssetRepository
 
     public (bool success, ValidationResult validationResult) Add(Asset asset)
     {
-        if(asset == null)
+        if (asset == null)
             return (false, new ValidationResult(false, new List<string> { "Asset cannot be null" }));
 
         var validationResult = asset.Validate();
-        if(validationResult.IsValid == false)
+        if (validationResult.IsValid == false)
             return (false, validationResult);
         if (_assets.Any(a => a.Id == asset.Id))
         {
@@ -42,7 +42,7 @@ public class AssetRepository
     public (bool success, ValidationResult validationResult) Update(Asset updatedAsset)
     {
         var validationResult = updatedAsset.Validate();
-        if(validationResult.IsValid == false)
+        if (validationResult.IsValid == false)
             return (false, validationResult);
         var asset = this.FindById(updatedAsset.Id);
         if (asset == null)
@@ -56,7 +56,7 @@ public class AssetRepository
         asset.Description = updatedAsset.Description;
         return (true, new ValidationResult(true, new List<string> { "Asset updated successfully" }));
     }
-    
+
 
 
     public IReadOnlyList<Asset> GetAll()
@@ -68,8 +68,8 @@ public class AssetRepository
             a.Value,
             a.Description
         )).ToList();
-        
-        
+
+
         return assetsCopy.AsReadOnly();
     }
 
@@ -78,15 +78,38 @@ public class AssetRepository
         var asset = _assets.FirstOrDefault(a => a.Id == id);
         if (asset == null)
             return null;
-        else {
-         return new Asset(
-             asset.Id,
-             asset.Name,
-             asset.Category,
-             asset.Value,
-             asset.Description
-         );
+        else
+        {
+            return new Asset(
+                asset.Id,
+                asset.Name,
+                asset.Category,
+                asset.Value,
+                asset.Description
+            );
         }
-    
+
+    }
+
+    public bool TryFindById(int id, out Asset? asset)
+    {
+        var assetOriginal = this.FindById(id);
+        
+        if (assetOriginal == null)
+        {
+            asset = null;
+            return false;
+        }
+        else
+        {
+            asset = new Asset(
+                assetOriginal.Id,
+                assetOriginal.Name,
+                assetOriginal.Category,
+                assetOriginal.Value,
+                assetOriginal.Description
+            );
+            return true;
+        }
     }
 }
