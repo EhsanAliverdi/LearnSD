@@ -58,7 +58,7 @@ public class UpdateAssetMenu : IMenu
                             var updateChoices = AnsiConsole.Prompt(
                             new SelectionPrompt<string>()
                                 .Title("Select an action")
-                                .AddChoices(new[] { "Set Name", "Set Category", "Set Value", "Confirm & Save", "Cancel" })
+                                .AddChoices(new[] { "Set Name", "Set Category", "Set Value", "Set Description", "Confirm & Save", "Cancel" })
                             );
 
                             switch (updateChoices)
@@ -75,6 +75,9 @@ public class UpdateAssetMenu : IMenu
                                     break;
                                 case "Set Value":
                                     vm.Value = AnsiConsole.Ask<decimal>("Enter Value:");
+                                    break;
+                                case "Set Description":
+                                    vm.Description = AnsiConsole.Ask<string>("Enter Description:");
                                     break;
                                 case "Confirm & Save":
                                     if (!vm.TryToAsset(out var updatedAsset))
