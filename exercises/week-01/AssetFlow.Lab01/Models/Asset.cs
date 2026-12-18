@@ -26,7 +26,7 @@ public class Asset
         this.Name = name.Trim();
         this.Category = category;
         this.Value = value;
-        this.Description = description.Trim();
+        this.Description = description?.Trim();
     }
 
     public void UpdateName(string name)
