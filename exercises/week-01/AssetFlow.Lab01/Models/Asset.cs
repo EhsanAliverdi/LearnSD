@@ -29,16 +29,10 @@ public class Asset
         this.Description = description?.Trim();
     }
 
-    public Asset(Asset asset) // Copy constructor
+    public Asset(Asset asset) : this(asset.Id, asset.Name, asset.Category, asset.Value, asset.Description) // Copy constructor
     {
         if (asset == null)
             throw new ArgumentNullException(nameof(asset));
-
-        this.Id = asset.Id;
-        this.Name = asset.Name;
-        this.Category = asset.Category;
-        this.Value = asset.Value;
-        this.Description = asset.Description;
     }
 
     public void UpdateName(string name)
