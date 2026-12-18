@@ -41,7 +41,8 @@ public class AssetRepository
 
     public (bool success, ValidationResult validationResult) Update(Asset updatedAsset)
     {
-         if (updatedAsset == null)
+         
+        if (updatedAsset == null)
             return (false, new ValidationResult(false, new List<string> { "Asset cannot be null" }));
 
         var validationResult = updatedAsset.Validate();
@@ -53,10 +54,7 @@ public class AssetRepository
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID does not exist" }));
         }
 
-        asset.UpdateName(updatedAsset.Name);
-        asset.Category = updatedAsset.Category;
-        asset.Value = updatedAsset.Value;
-        asset.Description = updatedAsset.Description;
+        asset.UpdateAsset(updatedAsset);
         return (true, new ValidationResult(true, new List<string> { "Asset updated successfully" }));
     }
 

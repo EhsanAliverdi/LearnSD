@@ -1,30 +1,26 @@
 namespace AssetFlow.Lab01.Models;
+
 using AssetFlow.Lab01.Helpers;
-public class Asset 
+public class Asset
 {
-    public int Id { get; init; } = 0;
+    public int Id { get; }
     public string Name { get; private set; } = string.Empty;
-    public Category Category { get; set; } = default!;
-    public decimal Value { get; set; } = 0;
-    public string? Description { get; set; } = string.Empty;
+    public Category Category { get; private set; } = default!;
+    public decimal Value { get; private set; } = 0;
+    public string? Description { get; private set; } = string.Empty;
 
 
     public Asset(int id, string name, Category category, decimal value, string? description = "")
     {
-       
-        if (id < 0)
+
+        if (id <= 0)
             throw new ArgumentException("ID must be greater than 0.", nameof(id));
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Name cannot be empty.", nameof(name));
-        if (category == default)
+        if (!Enum.IsDefined(typeof(Category), category))
             throw new ArgumentException("Category must be specified.", nameof(category));
         if (value < 0)
             throw new ArgumentException("Value must be greater than or equal to 0.", nameof(value));
-        if (description == null)
-            throw new ArgumentException("Description cannot be null.", nameof(description));
-        
-       
-       
        
         this.Id = id;
         this.Name = name.Trim();
@@ -38,11 +34,11 @@ public class Asset
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Name cannot be empty.", nameof(name));
         Name = name.Trim();
-        
+
     }
     public ValidationResult Validate()
     {
-        
+
         var errors = new List<string>();
         if (Id <= 0)
             errors.Add("ID must be greater than 0.");
@@ -58,10 +54,16 @@ public class Asset
 
     public void UpdateAsset(Asset updatedAsset)
     {
-        if (updatedAsset.Id != this.Id)
-            throw new ArgumentException("Updated asset ID does not match the current asset ID.", nameof(updatedAsset));
         if (updatedAsset == null)
             throw new ArgumentNullException(nameof(updatedAsset));
+
+        if (updatedAsset.Id != this.Id)
+            throw new ArgumentException("Updated asset ID does not match the current asset ID.", nameof(updatedAsset));
+
+        var validationResult = updatedAsset.Validate();
+        if (!validationResult.IsValid)
+            throw new ArgumentException("Updated asset is not valid.", nameof(updatedAsset));
+
 
         UpdateName(updatedAsset.Name);
         Category = updatedAsset.Category;
