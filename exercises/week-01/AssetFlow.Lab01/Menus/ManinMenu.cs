@@ -19,7 +19,7 @@ public  class MainMenu: IMenu
         while (true)
         {
             AnsiConsole.Clear();
-            HeaderBuilder.PrintHeader("ASSETFLOW -- ASSET Register");
+            HeaderBuilder.PrintHeader("ASSET FLOW -- ASSET Register");
             var choice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
                     .Title("Select an option:")
