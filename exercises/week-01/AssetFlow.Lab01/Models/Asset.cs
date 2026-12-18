@@ -29,10 +29,9 @@ public class Asset
         this.Description = description?.Trim();
     }
 
-    public Asset(Asset asset) : this(asset.Id, asset.Name, asset.Category, asset.Value, asset.Description) // Copy constructor
+    public Asset(Asset asset) : this(asset?.Id ?? throw new ArgumentNullException(nameof(asset)), asset.Name, asset.Category, asset.Value, asset.Description) // Copy constructor and Constructor chaining
     {
-        if (asset == null)
-            throw new ArgumentNullException(nameof(asset));
+       
     }
 
     public void UpdateName(string name)
