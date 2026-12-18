@@ -28,13 +28,7 @@ public class AssetRepository
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID already exists" }));
         }
 
-        var _asset = new Asset(
-            asset.Id,
-            asset.Name,
-            asset.Category,
-            asset.Value,
-            asset.Description
-        );
+        var _asset = new Asset(asset);
         _assets.Add(_asset);
         return (true, new ValidationResult(true, new List<string> { "Asset added successfully" }));
     }
@@ -62,15 +56,7 @@ public class AssetRepository
 
     public IReadOnlyList<Asset> GetAll()
     {
-        var assetsCopy = _assets.Select(a => new Asset(
-            a.Id,
-            a.Name,
-            a.Category,
-            a.Value,
-            a.Description
-        )).ToList();
-
-
+        var assetsCopy = _assets.Select(a => new Asset(a)).ToList();
         return assetsCopy.AsReadOnly();
     }
 
@@ -81,13 +67,7 @@ public class AssetRepository
             return null;
         else
         {
-            return new Asset(
-                asset.Id,
-                asset.Name,
-                asset.Category,
-                asset.Value,
-                asset.Description
-            );
+            return new Asset(asset);
         }
 
     }
