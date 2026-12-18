@@ -25,14 +25,13 @@ public class AssetRepository
         var validationResult = asset.Validate();
         if (validationResult.IsValid == false)
             return (false, validationResult);
-        if (_asset.ContainsKey(asset.Id))
-        {
-            return (false, new ValidationResult(false, new List<string> { "Asset with the same ID already exists" }));
-        }
-
+      
         var newAsset = new Asset(asset);
-        _asset.Add(newAsset.Id, newAsset);
-        return (true, new ValidationResult(true, new List<string> { "Asset added successfully" }));
+        var added = _asset.TryAdd(newAsset.Id, newAsset);
+        
+        return added
+            ? (true, new ValidationResult(true, new List<string> { "Asset added successfully" }))
+            : (false, new ValidationResult(false, new List<string> { "Failed to add asset" }));
     }
 
     public (bool success, ValidationResult validationResult) Update(Asset updatedAsset)
@@ -44,8 +43,8 @@ public class AssetRepository
         var validationResult = updatedAsset.Validate();
         if (validationResult.IsValid == false)
             return (false, validationResult);
-        var asset = _asset.TryGetValue(updatedAsset.Id, out var existingAsset) ? existingAsset : null;
-        if (asset == null)
+
+        if (!_asset.TryGetValue(updatedAsset.Id, out var existingAsset))
         {
             return (false, new ValidationResult(false, new List<string> { "Asset with the same ID does not exist" }));
         }
