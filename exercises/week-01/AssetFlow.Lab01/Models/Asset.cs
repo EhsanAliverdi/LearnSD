@@ -58,6 +58,8 @@ public class Asset
 
     public void UpdateAsset(Asset updatedAsset)
     {
+        if (updatedAsset.Id != this.Id)
+            throw new ArgumentException("Updated asset ID does not match the current asset ID.", nameof(updatedAsset));
         if (updatedAsset == null)
             throw new ArgumentNullException(nameof(updatedAsset));
 
