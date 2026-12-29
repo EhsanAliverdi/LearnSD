@@ -1,6 +1,5 @@
 using AssetFlow.Lab01.Models;
 using Xunit;
-using AssetFlow.Lab01.Models;
 
 namespace AssetFlow.Lab01.Tests;
 
@@ -55,10 +54,7 @@ public class AssetRepositoryTests
     [Fact]
     public void UpdateExistingAsset_ShouldReturnUpdatedDetails()
     {
-        //Arrange
-        var asset = new Asset(id: 1, name: "Asset 1", category: Category.Other, value: 0m);
-        _repository.Add(asset);
-
+        //Arrange (ID 1 is already seeded in the repository)
         var updatedAsset = new Asset(id: 1, name: "Updated Asset 1", category: Category.Other, value: 100m);
 
         //Act
@@ -93,24 +89,23 @@ public class AssetRepositoryTests
         Assert.Equal("Modified Name For Asset 1", retrievedUpdatedAsset?.Name);
     }
     [Fact]
-    public void ModifyRetrievedAsset_ShouldNotModifyOriginal_WhenUpdateIsNotCalled()
+    public void ModifyRetrievedAsset_ShouldNotModifyStoredAsset_WhenUpdateIsNotCalled()
     {
-        //Arrange
+        // Arrange
         var asset = new Asset(id: 13, name: "Asset 1", category: Category.Other, value: 0m);
-        _repository.Add(asset);
+        var addResult = _repository.Add(asset);
+        Assert.True(addResult.success);
 
-        //Act
         var retrievedAsset = _repository.FindById(13);
-        if (retrievedAsset != null)
-        {
-            retrievedAsset.UpdateName("Modified Name For Asset 1");
-        }
+        Assert.NotNull(retrievedAsset);
 
-        //Act
-        var retrievedUpdatedAsset = _repository.FindById(13);
+        // Act
+        retrievedAsset.UpdateName("Modified Name For Asset 1");
 
-        //Assert
-        Assert.NotEqual(asset.CompareTo(retrievedUpdatedAsset), 0);
+        // Assert
+        var storedAsset = _repository.FindById(13);
+        Assert.Equal("Asset 1", storedAsset?.Name);
+        Assert.NotSame(retrievedAsset, storedAsset);
     }
 
 
