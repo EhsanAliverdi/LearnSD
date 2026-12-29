@@ -3,6 +3,7 @@ using Xunit;
 using AssetFlow.Lab01.Models;
 
 namespace AssetFlow.Lab01.Tests;
+
 public class AssetRepositoryTests
 {
 
@@ -41,14 +42,14 @@ public class AssetRepositoryTests
     [Fact]
     public void UpdateNonexistentAsset_ShouldReturnFailure()
     {
-       //Arrange
-       var asset = new Asset(id: 12, name: "Asset 12", category: Category.Other, value: 0m);
-       
-       //Act
-       var result = _repository.Update(asset);
+        //Arrange
+        var asset = new Asset(id: 12, name: "Asset 12", category: Category.Other, value: 0m);
 
-       //Assert
-       Assert.False(result.success);
+        //Act
+        var result = _repository.Update(asset);
+
+        //Assert
+        Assert.False(result.success);
     }
 
     [Fact]
@@ -71,7 +72,7 @@ public class AssetRepositoryTests
     }
 
     [Fact]
-    public void ModifyRetrievedAssetUsingUpdateName()
+    public void ModifyRetrievedAssetUsingUpdateName_ShouldReturnUpdatedName()
     {
         //Arrange
         var asset = new Asset(id: 13, name: "Asset 1", category: Category.Other, value: 0m);
@@ -91,4 +92,26 @@ public class AssetRepositoryTests
         Assert.True(updateResult.success);
         Assert.Equal("Modified Name For Asset 1", retrievedUpdatedAsset?.Name);
     }
+    [Fact]
+    public void ModifyRetrievedAsset_ShouldNotModifyOriginal_WhenUpdateIsNotCalled()
+    {
+        //Arrange
+        var asset = new Asset(id: 13, name: "Asset 1", category: Category.Other, value: 0m);
+        _repository.Add(asset);
+
+        //Act
+        var retrievedAsset = _repository.FindById(13);
+        if (retrievedAsset != null)
+        {
+            retrievedAsset.UpdateName("Modified Name For Asset 1");
+        }
+
+        //Act
+        var retrievedUpdatedAsset = _repository.FindById(13);
+
+        //Assert
+        Assert.NotEqual(asset.CompareTo(retrievedUpdatedAsset), 0);
+    }
+
+
 }

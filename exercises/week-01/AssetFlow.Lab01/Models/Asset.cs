@@ -1,7 +1,7 @@
 namespace AssetFlow.Lab01.Models;
 
 using AssetFlow.Lab01.Helpers;
-public class Asset
+public class Asset : IComparable<Asset>
 {
     public int Id { get; }
     public string Name { get; private set; } = string.Empty;
@@ -21,7 +21,7 @@ public class Asset
             throw new ArgumentException("Category must be specified.", nameof(category));
         if (value < 0)
             throw new ArgumentException("Value must be greater than or equal to 0.", nameof(value));
-       
+
         this.Id = id;
         this.Name = name.Trim();
         this.Category = category;
@@ -31,7 +31,7 @@ public class Asset
 
     public Asset(Asset asset) : this(asset?.Id ?? throw new ArgumentNullException(nameof(asset)), asset.Name, asset.Category, asset.Value, asset.Description) // Copy constructor and Constructor chaining
     {
-       
+
     }
 
     public void UpdateName(string name)
@@ -75,6 +75,27 @@ public class Asset
         Value = updatedAsset.Value;
         Description = updatedAsset.Description;
     }
+
+    public int CompareTo(Asset? other)
+    {
+        if (other is null) return 1;
+        if (ReferenceEquals(this, other)) return 0;
+
+        int result = Id.CompareTo(other.Id);
+        if (result != 0) return result;
+
+        result = string.Compare(Name, other.Name, StringComparison.Ordinal);
+        if (result != 0) return result;
+
+        result = Value.CompareTo(other.Value);
+        if (result != 0) return result;
+
+        result = string.Compare(Description, other.Description, StringComparison.Ordinal);
+        if (result != 0) return result;
+
+        return Category.CompareTo(other.Category);
+    }
+
 
 }
 

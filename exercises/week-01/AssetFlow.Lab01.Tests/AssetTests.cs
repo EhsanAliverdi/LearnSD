@@ -6,9 +6,9 @@ namespace AssetFlow.Lab01.Tests;
 public class UnitTest1
 {
     [Fact]
-   public void Constructor_ValidName_ShouldTrimName()
-   {
-       // Arrange
+    public void Constructor_ValidName_ShouldTrimName()
+    {
+        // Arrange
         var name = "  Laptop  ";
 
         // Act
@@ -17,10 +17,10 @@ public class UnitTest1
 
         // Assert
         Assert.Equal("Laptop", asset.Name);
-   }
+    }
 
-   [Fact]
-   public void Constructor_RecievesIdZero_ShouldThrowArgumentException()
+    [Fact]
+    public void Constructor_RecievesIdZero_ShouldThrowArgumentException()
     {
         // Arrange
         var id = 0;
@@ -42,7 +42,7 @@ public class UnitTest1
         var value = -1500;
 
         // Act & Assert
-        Assert.Throws<ArgumentException>(() => new Asset(id, name, category, value));  
+        Assert.Throws<ArgumentException>(() => new Asset(id, name, category, value));
     }
 
     [Fact]
@@ -69,13 +69,18 @@ public class UnitTest1
     }
 
     [Fact]
-    public void Asset_UpdateWithDifferentId_ShouldThrowArgumentException()
+    public void UpdateAsset_WithDifferentId_ThrowsAndLeavesOriginalUnchanged()
     {
         // Arrange
-        var originalAsset = new Asset(1, "Laptop", Category.Computer, 1500);
-        var updatedAsset = new Asset(2, "Laptop", Category.Computer, 1500);
+        var original = new Asset(1, "Laptop", Category.Computer, 1500, "Office laptop");
+        var snapshot = new Asset(original); // state before the update attempt
+        var updated = new Asset(2, "Monitor", Category.Furniture, 300, "Desk monitor");
 
-        // Act & Assert
-        Assert.Throws<ArgumentException>(() => originalAsset.UpdateAsset(updatedAsset));
+        // Act
+        var ex = Assert.Throws<ArgumentException>(() => original.UpdateAsset(updated));
+
+        // Assert
+        Assert.Equal("updatedAsset", ex.ParamName);
+        Assert.Equal(0, original.CompareTo(snapshot)); // CompareTo checks every property
     }
 }
