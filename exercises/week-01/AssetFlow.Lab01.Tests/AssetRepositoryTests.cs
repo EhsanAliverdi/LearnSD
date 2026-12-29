@@ -1,0 +1,94 @@
+using AssetFlow.Lab01.Models;
+using Xunit;
+using AssetFlow.Lab01.Models;
+
+namespace AssetFlow.Lab01.Tests;
+public class AssetRepositoryTests
+{
+
+
+    private readonly AssetRepository _repository;
+
+    public AssetRepositoryTests()
+    {
+        _repository = new AssetRepository();
+    }
+
+    [Fact]
+    public void AddDuplicateId_ShouldReturnFailure()
+    {
+        //Arrange
+        var asset = new Asset(id: 1, name: "Asset 1", category: Category.Other, value: 0m);
+        //Act
+        var result = _repository.Add(asset);
+        //Assert
+        Assert.False(result.success);
+    }
+
+    [Fact]
+    public void UpdateNullAsset_ShouldReturnFailure()
+    {
+        //Arrange
+        Asset? asset = null;
+
+        //Act
+        var result = _repository.Update(asset);
+
+        //Assert
+        Assert.False(result.success);
+    }
+
+    [Fact]
+    public void UpdateNonexistentAsset_ShouldReturnFailure()
+    {
+       //Arrange
+       var asset = new Asset(id: 12, name: "Asset 12", category: Category.Other, value: 0m);
+       
+       //Act
+       var result = _repository.Update(asset);
+
+       //Assert
+       Assert.False(result.success);
+    }
+
+    [Fact]
+    public void UpdateExistingAsset_ShouldReturnUpdatedDetails()
+    {
+        //Arrange
+        var asset = new Asset(id: 1, name: "Asset 1", category: Category.Other, value: 0m);
+        _repository.Add(asset);
+
+        var updatedAsset = new Asset(id: 1, name: "Updated Asset 1", category: Category.Other, value: 100m);
+
+        //Act
+        var result = _repository.Update(updatedAsset);
+        var retrievedUpdatedAsset = _repository.FindById(1);
+
+        //Assert
+        Assert.True(result.success);
+        Assert.Equal("Updated Asset 1", retrievedUpdatedAsset?.Name);
+        Assert.Equal(100m, retrievedUpdatedAsset?.Value);
+    }
+
+    [Fact]
+    public void ModifyRetrievedAssetUsingUpdateName()
+    {
+        //Arrange
+        var asset = new Asset(id: 13, name: "Asset 1", category: Category.Other, value: 0m);
+        _repository.Add(asset);
+
+        //Act
+        var retrievedAsset = _repository.FindById(13);
+        if (retrievedAsset != null)
+        {
+            retrievedAsset.UpdateName("Modified Name For Asset 1");
+        }
+
+        var updateResult = _repository.Update(retrievedAsset);
+        var retrievedUpdatedAsset = _repository.FindById(13);
+
+        //Assert
+        Assert.True(updateResult.success);
+        Assert.Equal("Modified Name For Asset 1", retrievedUpdatedAsset?.Name);
+    }
+}

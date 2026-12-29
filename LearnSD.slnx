@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/exercises/" />
   <Folder Name="/exercises/week-01/">
+    <Project Path="exercises/week-01/AssetFlow.Lab01.Tests/AssetFlow.Lab01.Tests.csproj" />
     <Project Path="exercises/week-01/AssetFlow.Lab01/AssetFlow.Lab01.csproj" />
   </Folder>
 </Solution>
