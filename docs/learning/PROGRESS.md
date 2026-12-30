@@ -1,12 +1,21 @@
 # LearnSD — Current progress
 
-Updated 17 December 2026. Study date recorded for Lesson 01.03: 17 December 2026; actual hours unknown.
+Updated 30 December 2026 (Sydney). Lesson 01.04 studied 18 and 30 December 2026; actual study hours unknown.
 
 ## Resume immediately
 
-- Daily chat title: Day 04 — Classes, Constructors, Encapsulation & Collections.
-- Lesson 01.04, not started. Day 3 final assessment passed (8.5/10), implementation source corrected and reviewed; final runtime retest unverified. Do not claim independent mastery.
-- Read [Day 03 handoff](lesson-01.03/HANDOFF.md), LESSON-PROTOCOL.md and master roadmap. First build and run latest revision; verify successful Update → FindById, direct null/invalid update and defensive-copy regression with actual output. Then study classes, constructors, encapsulation and collections, refactor repeated copies/validation, add tests. Keep theory around 45 minutes. No architecture expansion.
+- Daily chat title: Day 05 — Git, Independent Coding, Edge Cases & Review.
+- Lesson 01.05 not started. Day 4 scheduled study closed; final assessment passed 8.5/10; 12 automated tests passed by learner report (0 failed, 0 skipped, 56 ms, .NET 10). Final Q2 additional test submitted in chat, reviewed but not yet executed or pushed.
+- Read [Day 04 handoff](lesson-01.04/HANDOFF.md), LESSON-PROTOCOL.md and master roadmap. First add the final Q2 test from [Day 04 lesson notes](lesson-01.04/Lesson-01.04.md) to AssetRepositoryTests.cs and run `dotnet test LearnSD.slnx`; record actual output. Review git status/diff before staging and committing. Continue Week 1 Day 5 Git, independent coding, edge cases, maintenance terminology/customer workflows. Revisit Day 2/3 revisions. No architecture expansion.
+
+## Lesson 01.04 — scheduled study closed, 30 December 2026
+
+- Topics: constructors, initializer order, encapsulation and invariant protection, validation before mutation, copy constructors/chaining and null evaluation, shallow/deep copy, collection choices and key-ID consistency, Dictionary TryAdd/TryGetValue/Values, xUnit Arrange–Act–Assert and regression tests.
+- Assessments: constructors 8.5/10; encapsulation 8/10; mini-challenge 9/10 after correction; copy constructor 8.5/10 (bonus 10/10); collections 8.5/10; dictionary refactor 9/10 then 10/10 for requested corrections; unit tests 8/10 then 10/10 after corrections; final 8.5/10 (3/3 tracing, 4/4 submitted test, 1.5/3 safe rekey design), pass. Provisional proficiency 3/5 in core topics after guidance; 2/5 atomic multi-step rekey design. This is not independent mastery.
+- Application/test source reviewed through commit ef1f68193589f5acd72c0cdedf13740770952898. Getter-only ID/private setters, parameterised construction and copy chaining, prevalidated UpdateAsset, dictionary-backed repository and defensive copies. Day 3 update readback supplied early on Day 4. Latest reported suite: 12 passed, 0 failed, 0 skipped, 56 ms, net10.0; assistant did not run .NET tests. Additional final Q2 caller-input isolation test is correct by inspection, not part of the twelve reported tests.
+- Remaining: run final Q2 test; GetAll element/snapshot isolation, cancellation/latest UI readback, explicit zero/missing ViewModel value and invalid enum, null/whitespace names and optional description, validation/nullable contract improvements. Earlier Day 1 environment/IL and meter-reading, Day 2 GC/boxing and deferred assessments remain open; do not infer older runtime evidence.
+- Revision dates: 31 December 2026, 6 January 2027, 29 January 2027; dates only, no reminders created.
+- Artifacts: [full course PDF](lesson-01.04/Lesson-01.04-Full-Course.pdf), [revision notes PDF](lesson-01.04/Lesson-01.04-Revision-Notes.pdf), [lesson Markdown](lesson-01.04/Lesson-01.04.md), [handoff](lesson-01.04/HANDOFF.md).
 
 ## Lesson 01.03 — scheduled study closed, 17 December 2026
 
