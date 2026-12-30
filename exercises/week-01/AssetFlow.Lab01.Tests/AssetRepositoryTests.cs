@@ -108,5 +108,23 @@ public class AssetRepositoryTests
         Assert.NotSame(retrievedAsset, storedAsset);
     }
 
+    [Fact]
+    public void ModifyingAddedAsset_ShouldNotModifyStoredAsset_WhenUpdateIsNotCalled()
+    {
+        // Arrange
+        var asset = new Asset(id: 14, name: "Asset 14", category: Category.Other, value: 0m);
+        var addResult = _repository.Add(asset);
+        Assert.True(addResult.success);
 
+        var storedAsset = _repository.FindById(14);
+        Assert.NotNull(storedAsset);
+
+        // Act
+        asset.UpdateName("Modified Name For Asset 14");
+
+        // Assert
+        var storedAssetAfterUpdate = _repository.FindById(14);
+        Assert.Equal("Asset 14", storedAssetAfterUpdate?.Name);
+        Assert.NotSame(asset, storedAssetAfterUpdate);
+    }
 }
